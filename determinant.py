@@ -1,10 +1,4 @@
-work = [
-
-    [2, 1, 0, 3],
-    [1, -1, 2, 0],
-    [0, 2, 1, 1],
-    [3, 0, 4, 1]
-]
+work = [[2, 1, 0, 3], [1, -1, 2, 0], [0, 2, 1, 1], [3, 0, 4, 1]]
 
 def determinant(matrix):
     if len(matrix) == 1:
@@ -19,10 +13,10 @@ def determinant(matrix):
         else:
             acummulative -= relative
     return acummulative
-            
-def get_menor(matrix:list, position: tuple):
-    x, y = position
-    aux = [[0 for i in range(len(matrix) - 1)] for k in range(len(matrix)- 1)]
+
+def get_menor(matrix: list, position: tuple):
+    _, y = position
+    aux = [[0 for _ in range(len(matrix) - 1)] for _ in range(len(matrix) - 1)]
     for i in range(len(matrix)):
         for k in range(len(matrix)):
             if k < y:
@@ -30,11 +24,9 @@ def get_menor(matrix:list, position: tuple):
             if k > y:
                 aux[i - 1][k - 1] = matrix[i][k]
     return aux
-                
-    
-    
+
 def main():
     print(determinant(work))
-    
-if __name__=="__main__":
+
+if __name__ == "__main__":
     main()
